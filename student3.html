@@ -1,1 +1,101 @@
-<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ملك حسن حمدى السيد | مهندسات المستقبل</title><link rel="stylesheet" href="style.css"></head><body data-student="3"><div class="stars"></div><header class="bar"><a class="logo" href="index.html">✦ مهندسات المستقبل</a><span>OUR TEAM · MEMBER 03</span></header><main class="profile"><section class="panel"><p class="tag">FUTURE ENGINEERS</p><h1>ملك حسن حمدى السيد</h1><p class="muted">مساحتي الخاصة في عالم البرمجة</p><div class="upload"><div class="placeholder" id="placeholder"><span>🖼️</span><strong>مكان صورتك هنا</strong><p>اختاري صورة من جهازك لإضافتها إلى صفحتك</p></div><img id="studentPhoto" alt="صورة الطالبة"></div><div class="controls"><label for="photoInput">اختاري صورة من الجهاز</label><input id="photoInput" type="file" accept="image/*"><button id="clearPhoto" type="button">حذف الصورة</button></div><p class="hint">يمكنك تغيير الصورة أو حذفها في أي وقت.</p><a class="back" href="index.html">⌂ العودة إلى الصفحة الرئيسية</a></section></main><script src="script.js"></script></body></html>
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ملك حسن حمدي السيد | مهندسات المستقبل</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0; padding: 25px 15px;
+  font-family: Arial, sans-serif;
+  background: #020824; color: #f1f5ff;
+  text-align: center;
+}
+header {
+  padding: 20px 5px;
+  border-bottom: 1px solid #142957;
+  color: #20AFC3; font-size: 20px;
+  font-weight: bold;
+}
+.card {
+  background: #07143B; max-width: 500px;
+  margin: 35px auto; padding: 25px 18px;
+  border-radius: 30px; border: 1px solid #142957;
+  box-shadow: 0 5px 30px #0008;
+}
+.small-title { color: #20AFC3; letter-spacing: 3px; font-weight: bold; }
+h1 { font-size: 28px; color: white; }
+.subtitle { color: #8297BC; font-size: 19px; }
+.photo-area {
+  margin: 30px 0; padding: 35px 15px;
+  min-height: 300px; border: 2px dashed #126078;
+  border-radius: 25px; display: flex;
+  flex-direction: column; justify-content: center;
+  align-items: center;
+}
+#preview {
+  max-width: 100%; max-height: 320px;
+  border-radius: 18px; display: none;
+}
+.placeholder { font-size: 65px; }
+button {
+  padding: 15px 22px; margin: 7px;
+  border: 0; border-radius: 35px;
+  background: #102653; color: white;
+  font-size: 17px; cursor: pointer;
+}
+.choose { background: #06304B; border: 1px solid #126078; }
+.note { color: #8297BC; font-size: 14px; margin-top: 25px; }
+#photo { display: none; }
+.home-button {
+  display: inline-block; margin: 10px auto 30px;
+  text-decoration: none;
+}
+</style>
+</head>
+<body>
+<header>✦ مهندسات المستقبل</header>
+<div class="card">
+  <p class="small-title">FUTURE ENGINEERS</p>
+  <h1>ملك حسن حمدي السيد</h1>
+  <p class="subtitle">مساحتي الخاصة في عالم البرمجة</p>
+  <div class="photo-area">
+    <div class="placeholder" id="placeholder">🖼️</div>
+    <h2 id="photoTitle">مكان صورتك هنا</h2>
+    <p id="photoText">اختاري صورة من جهازك لإضافتها إلى صفحتك</p>
+    <img id="preview" alt="صورتك">
+  </div>
+  <input type="file" id="photo" accept="image/*">
+  <button class="choose" onclick="document.getElementById('photo').click()">اختاري صورة من الجهاز</button>
+  <button onclick="deletePhoto()">حذف الصورة</button>
+  <p class="note">يمكنك تغيير الصورة أو حذفها في أي وقت.</p>
+</div>
+<a class="home-button" href="index.html">
+  <button type="button">⌂ العودة إلى الصفحة الرئيسية</button>
+</a>
+<script>
+const photo = document.getElementById("photo");
+const preview = document.getElementById("preview");
+photo.addEventListener("change", function() {
+  const file = this.files[0];
+  if (file && file.type.startsWith("image/")) {
+    preview.src = URL.createObjectURL(file);
+    preview.style.display = "block";
+    document.getElementById("placeholder").style.display = "none";
+    document.getElementById("photoTitle").style.display = "none";
+    document.getElementById("photoText").style.display = "none";
+  }
+});
+function deletePhoto() {
+  preview.src = "";
+  preview.style.display = "none";
+  photo.value = "";
+  document.getElementById("placeholder").style.display = "block";
+  document.getElementById("photoTitle").style.display = "block";
+  document.getElementById("photoText").style.display = "block";
+}
+</script>
+</body>
+</html>
